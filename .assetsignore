@@ -1,0 +1,12 @@
+# Wrangler publishes everything in the assets directory (".", see wrangler.jsonc)
+# except what is listed here. The site is the HTML pages, res/ and app-ads.txt;
+# nothing below is meant to be served. Same syntax as .gitignore.
+.git
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars*
+.env*
+.DS_Store
+node_modules
+wrangler.jsonc
