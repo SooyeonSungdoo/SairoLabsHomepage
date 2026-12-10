@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <title>베이비대시보드 광고 제거 할인</title>
+    <style>
+      :root {
+        --background: #ffffff;
+        --label: #1d1d1f;
+        --secondary: #6e6e73;
+        --tertiary: #86868b;
+        --button: #1d1d1f;
+        --button-label: #ffffff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: #000000;
+          --label: #f5f5f7;
+          --secondary: #a1a1a6;
+          --tertiary: #86868b;
+          --button: #f5f5f7;
+          --button-label: #1d1d1f;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 28px calc(48px + env(safe-area-inset-bottom));
+        background: var(--background);
+        color: var(--label);
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR",
+          Roboto, "Helvetica Neue", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-align: center;
+        word-break: keep-all;
+      }
+
+      main {
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .icon {
+        display: block;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 20px;
+        border-radius: 19px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .app-name {
+        margin: 0;
+        color: var(--secondary);
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      h1 {
+        margin: 6px 0 0;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+      }
+
+      .lead {
+        margin: 14px 0 0;
+        color: var(--secondary);
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      .open-app {
+        display: block;
+        margin-top: 40px;
+        padding: 16px 24px;
+        border-radius: 999px;
+        background: var(--button);
+        color: var(--button-label);
+        font-size: 17px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .open-app:active {
+        opacity: 0.7;
+      }
+
+      .footnote {
+        margin: 14px 0 0;
+        color: var(--tertiary);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .store {
+        display: inline-block;
+        margin-top: 36px;
+      }
+
+      .store img {
+        display: block;
+        height: 44px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="icon" src="/res/appIcon.png" alt="" />
+      <p class="app-name">베이비대시보드</p>
+      <h1>광고 제거 할인</h1>
+
+      <section id="android" hidden>
+        <p class="lead">앱을 열면 할인된 가격이 보여요.</p>
+        <a id="open-app" class="open-app" href="#">앱에서 열기</a>
+        <p class="footnote">설치나 업데이트를 했다면 한 번 더 눌러 주세요.</p>
+      </section>
+
+      <section id="ios" hidden>
+        <p class="lead">이 할인은 Android 앱에서만 받을 수 있어요.</p>
+        <a class="store" href="https://apps.apple.com/us/app/baby-dashboard/id6758552709">
+          <img src="/res/download_on_appstore.png" alt="App Store에서 다운로드" />
+        </a>
+      </section>
+
+      <section id="desktop" hidden>
+        <p class="lead">Android 휴대폰에서 이 링크를 열어 주세요.</p>
+        <a id="play-store" class="store" href="https://play.google.com/store/apps/details?id=com.sairolabs.babydashboard">
+          <img src="/res/download_on_playstore.png" alt="Google Play에서 다운로드" />
+        </a>
+      </section>
+    </main>
+
+    <script>
+      // A promo link is https://sairostudio.com/baby-dashboard/promo/?code=<code>.
+      // The Android app opens these links itself (see /.well-known/assetlinks.json), so this
+      // page only shows when the app is missing, too old, or the link was opened in a browser
+      // that keeps links to itself (e.g. an in-app browser).
+      const packageName = "com.sairolabs.babydashboard";
+
+      // Same rule as the app: lower-case letters, digits and hyphens, at most 32 characters.
+      function promoCode() {
+        const raw = new URLSearchParams(window.location.search).get("code") || "";
+        const code = raw.trim().toLowerCase();
+        return /^[a-z0-9-]{1,32}$/.test(code) ? code : null;
+      }
+
+      // Play passes `referrer` to the app on its first run after installing from this link.
+      // The utm_* keys also let Google Analytics attribute the install to the link.
+      function playStoreUrl(code) {
+        const url = new URL("https://play.google.com/store/apps/details");
+        url.searchParams.set("id", packageName);
+        if (code) {
+          const referrer = new URLSearchParams({
+            utm_source: "sairostudio",
+            utm_medium: "promo_link",
+            utm_campaign: code,
+            promo: code,
+          });
+          url.searchParams.set("referrer", referrer.toString());
+        }
+        return url.toString();
+      }
+
+      // Opens this same link in the app when it is installed and handles it; otherwise Chrome
+      // follows browser_fallback_url to Play (install for new users, update for old versions).
+      function openAppUrl(code) {
+        const path = "sairostudio.com/baby-dashboard/promo/" + (code ? "?code=" + code : "");
+        return (
+          "intent://" + path +
+          "#Intent;scheme=https;package=" + packageName +
+          ";S.browser_fallback_url=" + encodeURIComponent(playStoreUrl(code)) +
+          ";end"
+        );
+      }
+
+      function platform() {
+        const uaPlatform = navigator.userAgentData && navigator.userAgentData.platform;
+        if (uaPlatform === "Android") return "android";
+        if (uaPlatform === "iOS") return "ios";
+        const userAgent = navigator.userAgent || "";
+        if (/Android/i.test(userAgent)) return "android";
+        if (/(iPhone|iPad|iPod)/i.test(userAgent)) return "ios";
+        return "desktop";
+      }
+
+      const code = promoCode();
+      const current = platform();
+      document.getElementById(current).hidden = false;
+      document.getElementById("open-app").href = openAppUrl(code);
+      document.getElementById("play-store").href = playStoreUrl(code);
+    </script>
+  </body>
+</html>
